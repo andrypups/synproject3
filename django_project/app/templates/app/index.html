@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приветствие</title>
+    <style>
+        * { box-sizing: border-box; font-family: sans-serif; }
+        body { display: flex; justify-content: center; align-items: center; min-height: 100vh; background-color: #f0f2f5; margin: 0; }
+        .container { background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); width: 100%; max-width: 400px; text-align: center; }
+        h2 { color: #333; margin-bottom: 20px; }
+        form { display: flex; flex-direction: column; gap: 15px; }
+        input[type="text"] { padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 16px; outline: none; }
+        input[type="text"]:focus { border-color: #4a90e2; }
+        button { padding: 12px; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; background-color: #4a90e2; color: white; }
+        button:hover { background-color: #357abd; }
+        .alert { margin-top: 20px; padding: 12px; border-radius: 8px; font-weight: bold; }
+        .success { background-color: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; }
+        .error { background-color: #ffebee; color: #c62828; border: 1px solid #ffcdd2; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Введите ваше имя</h2>
+        <form method="POST">
+            {% csrf_token %} <!-- Современная защита от CSRF-атак -->
+            <input type="text" name="username" placeholder="Ваше имя">
+            <button type="submit">Submit</button>
+        </form>
+        {% if error_message %}
+            <div class="alert error">{{ error_message }}</div>
+        {% endif %}
+        {% if greeting %}
+            <div class="alert success">{{ greeting }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
